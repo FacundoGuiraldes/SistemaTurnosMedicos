@@ -1,0 +1,48 @@
+@startuml doo-polimorfismo
+title Polimorfismo - Observadores de turnos (Observer)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class TurnoMedico {
+    - fecha: Date
+    - despachador: EventDispatcher
+    + cancelar(motivo: String): void
+    + reprogramar(nuevaFecha: Date, motivo: String): void
+    + notificar(evento: TurnoEvent): void
+}
+
+class EventDispatcher {
+    - observadores: List<IObserverTurno>
+    + registrar(observador: IObserverTurno): void
+    + desregistrar(observador: IObserverTurno): void
+    + despachar(evento: TurnoEvent): void
+}
+
+interface IObserverTurno <<interfaz>> {
+    + actualizar(evento: TurnoEvent): void
+}
+
+class NotificadorPaciente {
+    + actualizar(evento: TurnoEvent): void
+}
+
+class NotificadorMedico {
+    + actualizar(evento: TurnoEvent): void
+}
+
+class SistemaFacturacion {
+    + actualizar(evento: TurnoEvent): void
+}
+
+TurnoMedico "1" --> "1" EventDispatcher : delega el aviso
+EventDispatcher "1" o-- "0..*" IObserverTurno : observadores
+IObserverTurno <|.. NotificadorPaciente
+IObserverTurno <|.. NotificadorMedico
+IObserverTurno <|.. SistemaFacturacion
+
+note bottom of EventDispatcher
+  despachar() envía el mismo mensaje
+  actualizar(evento) a cada observador,
+  sin conocer su clase concreta.
+end note
+@enduml
