@@ -1,0 +1,41 @@
+@startuml doo-encapsulamiento
+title Encapsulamiento - Agenda del doctor
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+interface IAgendaService <<interfaz>> {
+    + removerTurno(turno: Turno): Boolean
+}
+
+class Agenda {
+    - turnos: List<Turno>
+    - fecha: LocalDate
+    - horaApertura: LocalTime
+    - horaCierre: LocalTime
+    - horariosBloqueados: List<LocalDateTime>
+    - estado: EstadoAgenda
+    + verificarDisponibilidad(fecha: LocalDate, hora: LocalTime): boolean
+    + agregarTurno(turno: Turno): boolean
+    + removerTurno(turno: Turno): Boolean
+    + listarTurnos(): List<Turno>
+    + obtenerTurnosDelDia(fecha: LocalDate): List<Turno>
+}
+
+class Turno {
+    - fecha: LocalDate
+    - hora: LocalTime
+    - estado: EstadoTurno
+    + obtenerFecha(): LocalDate
+    + obtenerHora(): LocalTime
+}
+
+enum EstadoAgenda {
+    Activa
+    Inactiva
+    Bloqueada
+}
+
+Agenda ..|> IAgendaService : implementa
+Agenda "1" *-- "0..*" Turno : turnos
+Agenda ..> EstadoAgenda : usa
+@enduml

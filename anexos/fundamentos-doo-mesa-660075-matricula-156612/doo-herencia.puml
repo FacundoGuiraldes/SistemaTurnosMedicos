@@ -1,0 +1,47 @@
+@startuml doo-herencia
+title Herencia - Jerarquía de Turno (Factory Method)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+abstract class Turno {
+    # fecha: LocalDate
+    # hora: LocalTime
+    # estado: EstadoTurno
+    # especialidad: Especialidad
+    + {abstract} confirmar(): void
+    + {abstract} cancelar(solicitadoPor: Usuario, motivo: String): Boolean
+    + {abstract} marcarAsistencia(presentado: Boolean): void
+    + obtenerDetalles(): Map<String, String>
+}
+
+class TurnoPresencial {
+    - numeroConsultorio: String
+    - pisoEdificio: Integer
+    + confirmar(): void
+    + cancelar(solicitadoPor: Usuario, motivo: String): Boolean
+    + marcarAsistencia(presentado: Boolean): void
+}
+
+class TurnoVirtual {
+    - enlaceVideollamada: String
+    - codigoAcceso: String
+    - plataforma: String
+    + confirmar(): void
+    + cancelar(solicitadoPor: Usuario, motivo: String): Boolean
+    + marcarAsistencia(presentado: Boolean): void
+    + enviarEnlaceAlPaciente(): void
+}
+
+class TurnoTelemedicina {
+    - direccionPaciente: String
+    - equipoMedico: List<String>
+    + confirmar(): void
+    + cancelar(solicitadoPor: Usuario, motivo: String): Boolean
+    + marcarAsistencia(presentado: Boolean): void
+    + coordinarVisitaDomiciliaria(): void
+}
+
+Turno <|-- TurnoPresencial
+Turno <|-- TurnoVirtual
+Turno <|-- TurnoTelemedicina
+@enduml

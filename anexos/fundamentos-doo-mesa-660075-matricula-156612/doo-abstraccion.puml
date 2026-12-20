@@ -1,0 +1,31 @@
+@startuml doo-abstraccion
+title Abstracción - Sistema y servicio de notificaciones
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class Sistema {
+    - servicioNotificaciones: INotificacionService
+    + Sistema(servicioNotificaciones: INotificacionService)
+    + cancelarTurno(turno: Turno, motivo: String): boolean
+    + enviarRecordatorioAutomatico(paciente: Paciente, turno: Turno): void
+}
+
+interface INotificacionService <<interfaz>> {
+    + enviarNotificacion(mensaje: String): void
+    + enviarNotificacionCancelacion(usuario: Usuario, detalle: String): void
+}
+
+class ServicioNotificaciones {
+    + enviarNotificacion(mensaje: String): void
+    + enviarNotificacionCancelacion(usuario: Usuario, detalle: String): void
+    + programarRecordatorio(paciente: Paciente, turno: Turno): void
+}
+
+Sistema "1" --> "1" INotificacionService : depende de la abstracción
+ServicioNotificaciones ..|> INotificacionService : implementa
+
+note right of INotificacionService
+  Define QUÉ se puede hacer
+  (notificar), no CÓMO se hace.
+end note
+@enduml
